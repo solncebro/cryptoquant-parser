@@ -1,0 +1,44 @@
+{
+  "name": "cryptoquant-parser",
+  "version": "1.0.0",
+  "description": "CryptoQuant on-chain metrics collector for BTC with PostgreSQL storage",
+  "main": "dist/cryptoquantParserNode.js",
+  "scripts": {
+    "build": "yarn lint && rm -rf dist && tsc",
+    "dev": "tsx src/cryptoquantParserNode.ts",
+    "start": "node dist/cryptoquantParserNode.js",
+    "lint": "eslint src/",
+    "format": "prettier --write src/",
+    "format:check": "prettier --check src/",
+    "database:setup": "node dist/database/setup.js",
+    "database:init": "node dist/database/init-schema.js",
+    "deploy": "yarn build && ssh root@209.38.110.21 'mkdir -p /opt/cryptoquant-parser/' && rsync --archive --compress --delete .env .yarnrc.yml database drizzle.config.ts dist package.json yarn.lock root@209.38.110.21:/opt/cryptoquant-parser/ && ssh root@209.38.110.21 'cd /opt/cryptoquant-parser && yarn install --immutable'"
+  },
+  "packageManager": "yarn@4.9.1",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  },
+  "dependencies": {
+    "@logtail/pino": "^0.5.5",
+    "@solncebro/cryptoquant-sdk": "^1.1.0",
+    "@solncebro/telegram-engine": "^0.2.0",
+    "dayjs": "^1.11.20",
+    "dotenv": "^16.5.0",
+    "drizzle-orm": "^0.44.2",
+    "pino": "^9.6.0",
+    "postgres": "^3.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@typescript-eslint/eslint-plugin": "^8.57.1",
+    "@typescript-eslint/parser": "^8.57.1",
+    "@yarnpkg/sdks": "^3.2.3",
+    "drizzle-kit": "^0.31.1",
+    "eslint": "^10.0.3",
+    "pino-pretty": "^10.3.1",
+    "prettier": "^3.8.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+logs/
+package-lock.json
+pnpm-lock.yaml
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
